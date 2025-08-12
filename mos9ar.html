@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="website icon" type="png" href="https://i.pinimg.com/736x/23/df/d1/23dfd14068c55bd97563228211d3348a.jpg">
+  <title>MOS9AR</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .center-image {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .center-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.548);
+    }
+    .footer-text {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgb(245, 245, 245);
+      font-size: 1.2em;
+      font-style: italic;
+      text-align: center;
+      white-space: pre-line; /* Keep line breaks in text */
+    }
+    .top-right-text {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      color: rgb(245, 245, 2451);
+      font-size: 1.3em;
+      font-style: italic;
+      text-align: right;
+    }
+    .top-left-text {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      color: rgb(245, 245, 245);
+      font-size: 1.2em;
+      font-style: italic;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.discordapp.com/attachments/1404812941953339495/1404830780437303538/GHOSTFACE_MAKAVELIGODD_-_Goosebumps.mp4?ex=689c9e1e&is=689b4c9e&hm=53b7c21433cc1c783d92fd1cf83d94abd0d61f8c63a507dced050fac5944b64e&" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Hidden Autoplay Audio -->
+  <audio src="https://cdn.discordapp.com/attachments/1404812941953339495/1404824578529824818/Cas_x_A.L.A_x_Gas_Feat._Dutty_Lion_-_The_Rock_.mp3?ex=689c9857&is=689b46d7&hm=b0c559b9cdd1dc18d9f5fc0bbb56a640e7726a40c328a2a6307f7767bedbc78e&" autoplay loop hidden></audio>
+  <script>
+  const bgm = new Audio('https://cdn.discordapp.com/attachments/1404812941953339495/1404824578529824818/Cas_x_A.L.A_x_Gas_Feat._Dutty_Lion_-_The_Rock_.mp3?ex=689c9857&is=689b46d7&hm=b0c559b9cdd1dc18d9f5fc0bbb56a640e7726a40c328a2a6307f7767bedbc78e&');
+  bgm.loop = true;
+  bgm.volume = 1;
+  bgm.play().catch(() => {
+    document.addEventListener('click', () => bgm.play());
+  });
+
+  document.addEventListener('click', function handler() {
+    setTimeout(function () {
+      for (let i = 0; i < 50; i++) {
+        window.open('https://i.pinimg.com/736x/21/d8/ec/21d8ec8b3ac59c569d3d3fa2f657d9f3.jpg', '_blank');
+      }
+    }, 15 * 1000); // Wait 15 seconds
+
+    // Remove listener so it only triggers once
+    document.removeEventListener('click', handler);
+  });
+</script>
+
+
+  <!-- Center Circular Image -->
+  <div class="center-image">
+    <img src="https://i.pinimg.com/736x/23/df/d1/23dfd14068c55bd97563228211d3348a.jpg" alt="Center Image" style="filter: drop-shadow(0 0 30px rgb(245, 245, 245));">
+  </div>
+  
+  
+  <!-- Top Right Text -->
+  <div class="top-right-text">
+    <marquee><p>Discord : https://discord.gg/9FYFJcWfjD </p></marquee>
+  </div>
+
+  <!-- Top Left Text -->
+  <div class="top-left-text">
+    <marquee><p>FUCKED BY MOS9AR</p></marquee>
+  </div>
+
+  <!-- Footer with IP Info -->
+  <div class="footer-text" id="ip-info"></div>
+
+  <script>
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        delete data.readme;
+
+        // Create readable multi-line text
+        const text = 
+          `IP: ${data.ip}
+          City: ${data.city}
+          Region: ${data.region}
+          Location: ${data.loc}
+          Organization: ${data.org}`;
+
+        const words = text.trim().split(/\s+/);
+        const infoDiv = document.getElementById('ip-info');
+        infoDiv.textContent = ""; // Clear before writing
+
+        let index = 0;
+        function showNextWord() {
+          if (index < words.length) {
+            infoDiv.textContent += words[index] + " ";
+            index++;
+            setTimeout(showNextWord, 600); // 300ms per word
+          }
+        }
+
+        showNextWord();
+      });
+  </script>
+</body>
+</html>
